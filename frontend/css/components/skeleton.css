@@ -1,0 +1,19 @@
+/* Grey shapes while a page loads, see js/skeleton.js. */
+
+.sk { background: var(--sand-deep); animation: sk-pulse 1.5s ease-in-out infinite; }
+.sk-line, .sk-circle, .sk-block { display: block; max-width: 100%; flex-shrink: 0; }
+.sk-line { border-radius: 999px; flex-shrink: 1; }
+.sk-circle { border-radius: 50%; }
+.sk-block { width: 100%; border-radius: var(--radius); }
+.sk-lines { display: grid; gap: 12px; flex: 1; min-width: 0; }
+.sk-text { gap: 16px; }
+.sk-row { display: flex; align-items: center; gap: 14px; padding: 12px 8px; }
+.sk-end { margin-top: auto; }
+.sk-card { background: var(--sand); }
+.rail .sk-card { background: var(--window); }
+.sk-table > div { display: flex; align-items: center; gap: 16px; padding: 14px 12px; }
+.sk-table > div + div { border-top: 1px solid var(--sand); }
+.sk-table > div > :last-child { margin-left: auto; }
+.sk-certificate { border-color: var(--sand); }
+#profileForm input.sk { color: transparent; pointer-events: none; }
+@keyframes sk-pulse { 50% { opacity: 0.45; } }

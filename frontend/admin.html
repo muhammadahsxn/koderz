@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Koderz</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="shell">
+        <nav id="sidebar" class="sidebar" aria-label="Main" data-skeleton="sidebar"></nav>
+
+        <main class="main" id="adminMain">
+            <div class="page-head">
+                <div>
+                    <h1>Admin</h1>
+                    <p>Manage everything students learn from, and see who has signed up.</p>
+                </div>
+            </div>
+
+            <div class="pills" role="group" aria-label="Admin sections">
+                <button class="pill tab active" type="button" data-tab="overview">Overview</button>
+                <button class="pill tab" type="button" data-tab="users">Users</button>
+                <button class="pill tab" type="button" data-tab="lessons">Lessons</button>
+                <button class="pill tab" type="button" data-tab="exercises">Quiz questions</button>
+                <button class="pill tab" type="button" data-tab="challenges">Challenges</button>
+                <button class="pill tab" type="button" data-tab="game-levels">Game levels</button>
+                <button class="pill tab" type="button" data-tab="templates">Templates</button>
+            </div>
+
+            <!-- OVERVIEW -->
+            <section class="tab-panel" data-panel="overview">
+                <div class="stats stats-3" id="adminStats" data-skeleton="admin-stats"></div>
+            </section>
+
+            <!-- USERS -->
+            <section class="tab-panel" data-panel="users" hidden>
+                <div class="panel">
+                    <div class="panel-title"><h2>Registered users</h2><span class="muted" id="userCount"></span></div>
+                    <div class="table-wrap" id="usersTable" data-skeleton="table"></div>
+                </div>
+            </section>
+
+            <!-- LESSONS -->
+            <section class="tab-panel" data-panel="lessons" hidden>
+                <div class="admin-grid">
+                    <div class="panel">
+                        <div class="panel-title">
+                            <h2>Lessons</h2>
+                            <div class="filter-bar">
+                                <label for="lessonFilter" class="muted">Course</label>
+                                <select id="lessonFilter"><option value="">All courses</option></select>
+                            </div>
+                        </div>
+                        <div class="table-wrap" id="lessonsTable" data-skeleton="table"></div>
+                    </div>
+
+                    <div class="panel admin-form">
+                        <div class="panel-title">
+                            <h2 id="lessonFormTitle">Add lesson</h2>
+                            <button type="button" class="btn btn-outline btn-sm hidden" id="cancelEdit">Cancel edit</button>
+                        </div>
+                        <form id="lessonForm" class="form-grid" novalidate>
+                            <input type="hidden" id="lessonId">
+                            <div class="form-row">
+                                <div class="form-grid">
+                                    <label for="lessonCourse">Course</label>
+                                    <select id="lessonCourse" required></select>
+                                </div>
+                                <div class="form-grid">
+                                    <label for="lessonOrder">Order</label>
+                                    <input id="lessonOrder" type="number" min="1" max="999" value="1" aria-describedby="orderHint" required>
+                                    <small id="orderHint" class="muted">1-99 Beginner, 100-199 Intermediate, 200+ Advanced</small>
+                                </div>
+                            </div>
+
+                            <label for="lessonTitle">Title</label>
+                            <input id="lessonTitle" type="text" minlength="3" maxlength="150" required>
+
+                            <label for="lessonContent">Content</label>
+                            <textarea id="lessonContent" rows="9" required placeholder="Blank line = new paragraph. ## Heading. - bullet. `code` for inline code."></textarea>
+
+                            <label for="lessonCode">Code example (optional)</label>
+                            <textarea id="lessonCode" class="code-input" rows="7" spellcheck="false"></textarea>
+
+                            <button type="submit" class="btn btn-primary" id="lessonSubmit">Add lesson</button>
+                        </form>
+                        <p id="lessonStatus" class="form-status" role="status"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXERCISES -->
+            <section class="tab-panel" data-panel="exercises" hidden>
+                <div class="admin-grid">
+                    <div class="panel">
+                        <div class="panel-title">
+                            <h2>Quiz questions</h2>
+                            <div class="filter-bar">
+                                <label for="exerciseFilter" class="muted">Course</label>
+                                <select id="exerciseFilter"><option value="">All courses</option></select>
+                            </div>
+                        </div>
+                        <div class="table-wrap" id="exercisesTable" data-skeleton="table"></div>
+                    </div>
+
+                    <div class="panel admin-form">
+                        <div class="panel-title">
+                            <h2 id="exerciseFormTitle">Add question</h2>
+                            <button type="button" class="btn btn-outline btn-sm hidden" id="cancelExerciseEdit">Cancel edit</button>
+                        </div>
+                        <form id="exerciseForm" class="form-grid" novalidate>
+                            <input type="hidden" id="exerciseId">
+                            <label for="exerciseCourse">Course</label>
+                            <select id="exerciseCourse" required></select>
+
+                            <label for="exerciseQuestion">Question</label>
+                            <textarea id="exerciseQuestion" rows="3" minlength="5" maxlength="500" required></textarea>
+
+                            <label for="optionA">Option A</label>
+                            <input id="optionA" type="text" maxlength="200" required>
+                            <label for="optionB">Option B</label>
+                            <input id="optionB" type="text" maxlength="200" required>
+                            <label for="optionC">Option C</label>
+                            <input id="optionC" type="text" maxlength="200" required>
+                            <label for="optionD">Option D</label>
+                            <input id="optionD" type="text" maxlength="200" required>
+
+                            <label for="correctAnswer">Correct answer</label>
+                            <select id="correctAnswer" required>
+                                <option value="A">A</option><option value="B">B</option>
+                                <option value="C">C</option><option value="D">D</option>
+                            </select>
+
+                            <label for="exerciseExplanation">Explanation (shown after submitting)</label>
+                            <textarea id="exerciseExplanation" rows="3" maxlength="1000"></textarea>
+
+                            <button type="submit" class="btn btn-primary" id="exerciseSubmit">Add question</button>
+                        </form>
+                        <p id="exerciseStatus" class="form-status" role="status"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHALLENGES, GAME LEVELS, TEMPLATES: filled by admin-content.js -->
+            <section class="tab-panel" data-panel="challenges" data-skeleton="admin-table" hidden></section>
+            <section class="tab-panel" data-panel="game-levels" data-skeleton="admin-table" hidden></section>
+            <section class="tab-panel" data-panel="templates" data-skeleton="admin-table" hidden></section>
+        </main>
+    </div>
+
+    <script src="js/skeleton.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/pages/admin/index.js"></script>
+</body>
+
+</html>

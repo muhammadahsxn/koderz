@@ -1,0 +1,59 @@
+/* The code editor with its colours, and the output box beside it.
+   Used by the playground, the game and the challenges. */
+
+.tok-tag { color: #bdf0da; }
+.tok-attr { color: #fcdeb8; }
+.tok-str { color: #f5c8c9; }
+.tok-key { color: #cdc6ff; }
+.tok-num { color: #ffd27a; }
+.tok-com { color: #a79fb8; }
+
+.editor-panel { display: flex; flex-direction: column; min-height: 0; border-radius: var(--radius); overflow: hidden; background: linear-gradient(var(--tone) 50%, var(--code-bg) 50%); }
+.editor-label { padding: 8px 18px; background: var(--tone); font-size: 14px; }
+
+textarea.code-editor {
+    flex: 1;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    resize: none;
+    color-scheme: dark;
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    tab-size: 4;
+    white-space: pre;
+    overflow: auto;
+}
+/* No ring around the code editors (owner's wish): the blinking cursor shows the focus */
+textarea.code-editor:focus { outline: none; box-shadow: none; }
+
+.output-wrap { display: flex; flex-direction: column; min-height: 0; border-radius: var(--radius); overflow: hidden; background: #fff; }
+.output-head { display: flex; justify-content: space-between; padding: 8px 18px; background: var(--mint); color: var(--ink); font-size: 14px; font-weight: 600; }
+
+/* Code editor: the coloured layer sits exactly behind a see-through textarea */
+.code-wrap { position: relative; flex: 1; min-height: 0; }
+.code-wrap .code-layer,
+.code-wrap textarea.code-editor {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 14px 18px;
+    font-family: var(--mono);
+    font-size: var(--code-size, 14px);
+    line-height: 1.6;
+    letter-spacing: normal;
+    tab-size: 4;
+    white-space: pre;
+}
+.code-wrap .code-layer { overflow: hidden; color: var(--code-text); background: var(--code-bg); }
+.code-wrap textarea.code-editor { background: transparent; color: transparent; caret-color: #fff; }
+.code-gutter { position: absolute; inset: 0 auto 0 0; width: 50px; margin: 0; padding: 14px 10px 14px 0; overflow: hidden; pointer-events: none; background: var(--code-bg); color: var(--code-muted); font-family: var(--mono); font-size: var(--code-size, 14px); line-height: 1.6; text-align: right; }
+.code-wrap.has-lines .code-layer,
+.code-wrap.has-lines textarea.code-editor { left: 50px; width: calc(100% - 50px); padding-left: 10px; }
+.code-wrap textarea.code-editor::selection { background: rgba(180, 171, 251, 0.35); }
+
+.output-head button { border: none; background: none; color: var(--ink); font: inherit; text-decoration: underline; cursor: pointer; }

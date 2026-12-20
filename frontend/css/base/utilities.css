@@ -1,0 +1,9 @@
+/* Small helper classes and animations that several files use. */
+
+.hidden { display: none !important; }
+
+@keyframes pop { from { transform: scale(0.85); opacity: 0; } }
+
+.mobile-only { display: none; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

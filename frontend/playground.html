@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Playground | Koderz</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="playground-page">
+
+    <div class="shell">
+        <nav id="sidebar" class="sidebar" aria-label="Main" data-skeleton="sidebar"></nav>
+
+        <main class="main playground-main">
+            <div class="playground-toolbar">
+                <div class="playground-title">
+                    <h1>Playground</h1>
+                    <p id="playgroundSubtitle">Write HTML, CSS and JavaScript, then press Run (Ctrl + Enter).</p>
+                </div>
+                <div class="actions">
+                    <button type="button" id="projectsButton" class="btn btn-mint btn-sm">Templates and projects</button>
+                    <button type="button" id="saveButton" class="btn btn-outline btn-sm">Save</button>
+                    <button type="button" id="downloadButton" class="btn btn-outline btn-sm">Download</button>
+                    <button type="button" id="resetButton" class="btn btn-outline btn-sm">Reset</button>
+                    <label class="autorun"><input type="checkbox" id="autoRun"> Auto-run</label>
+                </div>
+                <button type="button" id="runButton" class="btn btn-primary">Run</button>
+            </div>
+
+            <div class="playground-body" id="playgroundBody" data-view="code">
+                <!-- Code: one language at a time. On phones the output is a fourth tab. -->
+                <section class="code-window" aria-label="Code editors">
+                    <div class="code-bar">
+                        <div class="editor-tabs" id="editorTabs" role="tablist" aria-label="Choose what to edit">
+                            <button type="button" role="tab" id="htmlTab" class="tone-html active" data-tab="html" aria-controls="htmlPanel" aria-selected="true">HTML<span class="tab-dot" aria-hidden="true"></span></button>
+                            <button type="button" role="tab" id="cssTab" class="tone-css" data-tab="css" aria-controls="cssPanel" aria-selected="false" tabindex="-1">CSS<span class="tab-dot" aria-hidden="true"></span></button>
+                            <button type="button" role="tab" id="jsTab" class="tone-javascript" data-tab="js" aria-controls="jsPanel" aria-selected="false" tabindex="-1" aria-label="JavaScript">JS<span class="tab-dot" aria-hidden="true"></span></button>
+                            <button type="button" role="tab" id="outputTab" class="output-tab tone-other" data-tab="output" aria-controls="outputSide" aria-selected="false" tabindex="-1">Output<span class="tab-dot" aria-hidden="true"></span></button>
+                        </div>
+                        <div class="text-size" role="group" aria-label="Text size">
+                            <button type="button" id="smallerText" aria-label="Smaller text">A−</button>
+                            <button type="button" id="largerText" aria-label="Larger text">A+</button>
+                        </div>
+                    </div>
+                    <div class="editor-panel tone-html active" id="htmlPanel" data-panel="html" role="tabpanel" aria-labelledby="htmlTab">
+                        <textarea id="htmlEditor" class="code-editor" aria-label="HTML code" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+                    </div>
+                    <div class="editor-panel tone-css" id="cssPanel" data-panel="css" role="tabpanel" aria-labelledby="cssTab">
+                        <textarea id="cssEditor" class="code-editor" aria-label="CSS code" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+                    </div>
+                    <div class="editor-panel tone-javascript" id="jsPanel" data-panel="js" role="tabpanel" aria-labelledby="jsTab">
+                        <textarea id="jsEditor" class="code-editor" aria-label="JavaScript code" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+                    </div>
+                </section>
+
+                <div class="splitter" id="splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the code area" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50" title="Drag to resize. Double-click to reset."></div>
+
+                <!-- Output -->
+                <section class="output-side" id="outputSide" aria-label="Output">
+                    <div class="output-wrap">
+                        <div class="output-head"><span>Output</span><button type="button" id="fullscreenButton">Full screen</button></div>
+                        <!-- sandbox="allow-scripts" WITHOUT allow-same-origin: the code runs
+                             in an isolated origin and cannot touch Koderz cookies, storage or pages. -->
+                        <iframe id="previewFrame" title="Code output" sandbox="allow-scripts allow-modals"></iframe>
+                    </div>
+                    <div class="console-panel" id="consolePanel">
+                        <div class="console-head">
+                            <button type="button" class="console-toggle" id="consoleToggle" aria-expanded="false" aria-controls="consoleOutput">
+                                <span class="console-arrow" aria-hidden="true"></span>Console<span class="console-count" id="consoleCount" hidden></span>
+                                <span class="console-last" id="consoleLast"></span>
+                            </button>
+                            <button type="button" id="clearConsole">Clear</button>
+                        </div>
+                        <div id="consoleOutput" role="log"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <dialog id="projectsDialog" class="projects-dialog" aria-labelledby="projectsTitle">
+        <div class="panel-title">
+            <h2 id="projectsTitle">Start from a template</h2>
+            <button type="button" class="btn btn-outline btn-sm" id="closeProjects">Close</button>
+        </div>
+        <div class="template-grid" id="templateList" data-skeleton="templates"></div>
+        <h2 class="section-title">My projects</h2>
+        <div id="projectList"></div>
+    </dialog>
+
+    <script src="js/skeleton.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/pages/playground/index.js"></script>
+</body>
+
+</html>

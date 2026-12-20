@@ -1,0 +1,19 @@
+/* admin.html */
+
+.pill.tab { padding: 12px 20px; }
+.tab-panel[hidden] { display: none; }
+.table-wrap { overflow-x: auto; }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-table th { text-align: left; color: var(--muted); font-size: 13px; font-weight: 600; padding: 10px 12px; white-space: nowrap; }
+.data-table td { padding: 12px; border-top: 1px solid var(--sand); vertical-align: middle; color: var(--ink); }
+.data-table .actions { text-align: right; white-space: nowrap; }
+
+.admin-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; align-items: start; }
+.admin-form { background: var(--sand); }
+.admin-form textarea.code-input { font-family: var(--mono); font-size: 14px; background: var(--code-bg); color: var(--code-text); border-color: var(--code-border); min-height: 140px; }
+.check-rows { display: grid; gap: 14px; }
+.check-row { display: grid; gap: 8px; justify-items: start; }
+.admin-form .check-row textarea.code-input { min-height: 70px; }
+.filter-bar { display: flex; gap: 10px; align-items: center; }
+.filter-bar select { width: auto; min-width: 150px; padding: 8px 12px; font-size: 15px; }

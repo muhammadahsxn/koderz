@@ -1,0 +1,21 @@
+/* Dark code block with its output below. */
+
+/* The background matches the part next to each edge (dark on top, white below).
+   Otherwise it shows as a second line along the rounded corners. */
+.example-block { margin-top: 30px; border: 1px solid var(--sand-deep); border-radius: var(--radius); overflow: hidden; background: linear-gradient(var(--code-panel) 50%, #fff 50%) padding-box; }
+.example-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 12px 12px 20px;
+    background: var(--code-panel);
+    color: var(--code-text);
+    font-size: 14px;
+    font-weight: 600;
+    flex-wrap: wrap;
+}
+.example-head .actions { display: flex; gap: 8px; }
+.example-code { color-scheme: dark; background: var(--code-bg); color: var(--code-text); padding: 20px; font-size: 14px; line-height: 1.65; overflow-x: auto; white-space: pre; }
+.example-output-label { padding: 10px 20px; background: var(--sand); color: var(--ink); font-size: 14px; font-weight: 600; }
+.example-output { width: 100%; height: 240px; border: none; background: #fff; display: block; }

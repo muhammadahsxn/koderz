@@ -1,0 +1,71 @@
+/* play.html: the Beeline game */
+
+.game-head { margin-bottom: 18px; }
+.game-head .badge { margin: 0; background: var(--sand); }
+
+.level-picker { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+.level-button {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 8px 2px;
+    border: none;
+    border-radius: 16px;
+    background: var(--sand);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+.level-button .star { width: 12px; height: 12px; }
+.level-button:hover:not(:disabled) { background: var(--sand-deep); }
+.level-button.done { background: var(--mint); }
+.level-button.active { background: var(--ink); color: #fff; }
+.level-button:disabled { color: #8d848c; cursor: not-allowed; }
+
+.game-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 20px; align-items: start; }
+.garden {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #7cc9a6;
+}
+.garden canvas { display: block; }
+.game-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+#gardenLabel:empty { display: none; }
+
+.win-panel {
+    position: absolute;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    padding: 26px 32px;
+    max-width: calc(100% - 24px);
+    border-radius: var(--radius);
+    background: var(--window);
+    box-shadow: 0 16px 50px rgba(20, 60, 45, 0.35);
+    text-align: center;
+    animation: pop 0.3s ease-out;
+}
+.win-panel[hidden] { display: none; }
+.win-panel .star { width: 44px; height: 44px; stroke: var(--ink); }
+.win-panel .star.on { fill: #ffc94d; }
+.win-panel h2 { font-size: 26px; }
+.win-panel .card-actions { justify-content: center; }
+
+.game-status { min-height: 52px; padding: 14px 4px; font-weight: 600; overflow-wrap: anywhere; }
+.game-status.is-bad { color: var(--danger); }
+.game-status.is-good { color: var(--success); }
+
+.game-side { display: grid; gap: 12px; min-width: 0; }
+.game-side h2 { font-size: 26px; }
+.game-side .editor-panel { height: 280px; }
+.game-side .editor-label { display: flex; justify-content: space-between; font-weight: 600; color: var(--ink); }
+
+.command-list { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.command-list button { padding: 8px 12px; border: none; border-radius: var(--radius-sm); background: var(--white); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.command-list button:hover { background: var(--peach); }
+.command-list code { display: block; font-size: 13px; font-weight: 600; }
+.command-list span { font-size: 12px; color: var(--muted); }

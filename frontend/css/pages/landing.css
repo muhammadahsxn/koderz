@@ -1,0 +1,57 @@
+/* index.html */
+
+.landing { display: block; padding: 20px 32px 24px; }
+
+.landing-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.landing-nav { display: flex; align-items: center; gap: 8px; }
+.text-link { padding: 10px 14px; font-weight: 600; font-size: 15px; text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    padding: 44px 0 40px;
+}
+
+.hero h1 { font-size: clamp(40px, 5.6vw, 72px); letter-spacing: -0.035em; line-height: 1.03; }
+.hero .lead { margin: 20px 0 28px; font-size: 18px; max-width: 46ch; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.demo { padding: 14px; background: var(--sand); border-radius: var(--radius-lg); }
+.demo-code {
+    padding: 22px;
+    border-radius: var(--radius);
+    background: var(--code-bg);
+    color: var(--code-text);
+    font-size: 14px;
+    line-height: 1.75;
+    overflow-x: auto;
+}
+
+.demo-result {
+    display: grid;
+    place-items: center;
+    min-height: 128px;
+    margin-top: 12px;
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+#demoButton {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 999px;
+    background: var(--mint);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+#demoButton:hover { background: var(--mint-deep); }
+
+.landing-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.landing-cards .card { min-height: 220px; }
+
+.site-footer { padding-top: 26px; color: var(--muted); font-size: 14px; }

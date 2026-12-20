@@ -1,0 +1,7 @@
+/* Folding box for hints and help. */
+
+.disclosure { border-radius: var(--radius-sm); background: var(--sand); padding: 12px 16px; }
+.disclosure summary { font-weight: 600; font-size: 14px; color: var(--ink); cursor: pointer; }
+.disclosure > :not(summary) { margin-top: 10px; }
+.disclosure + .disclosure { margin-top: 8px; }
+.disclosure .example-code { border-radius: var(--radius-sm); background: var(--code-bg); padding: 14px; }

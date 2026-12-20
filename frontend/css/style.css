@@ -1,0 +1,44 @@
+/* =====================================================================
+   Koderz styles. Every page loads this one file, which loads the others.
+   Look: a cream "window" on a mint page, a round-icon side bar, big
+   DM Sans headings and one pastel colour per course.
+   The order matters: a later file wins when two rules are equally strong.
+   ===================================================================== */
+
+/* Base */
+@import url("base/tokens.css");
+@import url("base/elements.css");
+
+/* Layout */
+@import url("layout/shell.css");
+@import url("layout/page.css");
+
+/* Components */
+@import url("components/forms.css");
+@import url("components/cards.css");
+@import url("components/stats.css");
+@import url("components/stars.css");
+@import url("components/code-example.css");
+@import url("components/editor.css");
+@import url("components/dialog.css");
+@import url("components/disclosure.css");
+@import url("components/toast.css");
+
+/* Pages */
+@import url("pages/landing.css");
+@import url("pages/auth.css");
+@import url("pages/dashboard.css");
+@import url("pages/courses.css");
+@import url("pages/lesson.css");
+@import url("pages/quizzes.css");
+@import url("pages/playground.css");
+@import url("pages/play.css");
+@import url("pages/challenges.css");
+@import url("pages/certificate.css");
+@import url("pages/profile.css");
+@import url("pages/admin.css");
+
+/* These replace rules from above, so they stay last */
+@import url("components/skeleton.css");
+@import url("base/utilities.css");
+@import url("responsive.css");

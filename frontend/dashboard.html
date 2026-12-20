@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Koderz</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="shell has-rail">
+        <nav id="sidebar" class="sidebar" aria-label="Main" data-skeleton="sidebar"></nav>
+
+        <main class="main">
+            <div class="page-head">
+                <h1>Keep building,<br><span id="studentName" data-skeleton="name"></span></h1>
+            </div>
+
+            <div class="pills" id="courseFilter" data-skeleton="pills" role="group" aria-label="Filter lessons by course"></div>
+
+            <h2 class="section-title">Up next</h2>
+            <div class="card-grid" id="upNext" data-skeleton="cards"></div>
+
+            <h2 class="section-title">Your progress</h2>
+            <div class="stats" id="stats" data-skeleton="stats"></div>
+
+            <h2 class="section-title">Practice</h2>
+            <div class="card-grid small-cards" id="practiceCards" data-skeleton="practice"></div>
+
+            <h2 class="section-title">Badges</h2>
+            <div class="badge-grid" id="badges" data-skeleton="badges"></div>
+
+            <h2 class="section-title">Recent quiz results</h2>
+            <section class="panel" id="recentQuizzes" data-skeleton="results"></section>
+        </main>
+
+        <aside class="rail" id="rail" data-skeleton="rail" aria-label="Your activity and courses"></aside>
+    </div>
+
+    <script src="js/skeleton.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/pages/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,52 @@
+/* Colours, corner sizes and fonts. Change the look of the whole site here. */
+
+:root {
+    --page: #c1f0db;
+    --window: #fdf8f5;
+    --sand: #f4ebe7;
+    --sand-deep: #e8dbd5;
+    --white: #ffffff;
+
+    --ink: #14121a;
+    --text: #37323c;
+    --muted: #6b636b;
+
+    /* One pastel per course: base colour + deeper shade for progress */
+    --pink: #f5c8c9;
+    --pink-deep: #f0a0ab;
+    --lavender: #d6d1fe;
+    --lavender-deep: #b4abfb;
+    --peach: #fcdeb8;
+    --peach-deep: #f7bd7c;
+    --mint: #bdf0da;
+    --mint-deep: #8be0bd;
+
+    /* Chart series */
+    --series-lessons: #8371f0;
+    --series-quizzes: #d9702c;
+    --series-practice: #1a9a6c;
+
+    --code-bg: #17141f;
+    --code-panel: #221e2d;
+    --code-border: #373145;
+    --code-text: #ece8f4;
+    --code-muted: #a79fb8;
+
+    --success: #0f6b4a;
+    --success-soft: #d3f5e6;
+    --danger: #b3273c;
+    --danger-soft: #fde1e3;
+    --warning: #85510a;
+    --warning-soft: #fdebd0;
+
+    --radius-lg: 28px;
+    --radius: 20px;
+    --radius-sm: 12px;
+    --font: "DM Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --mono: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+}
+
+.tone-html { --tone: var(--pink); --tone-deep: var(--pink-deep); }
+.tone-css { --tone: var(--lavender); --tone-deep: var(--lavender-deep); }
+.tone-javascript { --tone: var(--peach); --tone-deep: var(--peach-deep); }
+.tone-other { --tone: var(--mint); --tone-deep: var(--mint-deep); }

@@ -1,0 +1,16 @@
+/* challenges.html */
+
+.challenge-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px; align-items: start; }
+.challenge-layout h1 { margin: 14px 0 12px; font-size: 36px; }
+.challenge-task { font-size: 17px; margin-bottom: 18px; }
+.challenge-work { display: grid; gap: 12px; }
+.challenge-work .editor-panel { height: 300px; }
+.challenge-work .output-wrap { border: 1px solid var(--sand-deep); }
+#challengeFrame { width: 100%; height: 250px; border: none; background: #fff; }
+.small-cards .badge { color: var(--success); }
+
+.checks { list-style: none; display: grid; gap: 8px; }
+.checks li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--sand); color: var(--ink); font-size: 15px; }
+.check-dot { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--white); font-weight: 700; flex-shrink: 0; }
+.checks .passed { background: var(--success-soft); }
+.checks .failed { background: var(--danger-soft); }

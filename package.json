@@ -1,0 +1,41 @@
+{
+  "name": "koderz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A beginner web-development learning platform: lessons, quizzes, code challenges, a coding game and a playground.",
+  "keywords": [
+    "education",
+    "html",
+    "css",
+    "javascript",
+    "express",
+    "supabase"
+  ],
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "backend/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "nodemonConfig": {
+    "watch": [
+      "backend",
+      ".env"
+    ],
+    "ext": "js,env"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

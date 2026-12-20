@@ -1,0 +1,10 @@
+/* Confirm and name pop-ups, see js/ui/dialogs.js. */
+
+.ask-dialog { width: min(440px, 100% - 32px); max-height: 86vh; margin: auto; padding: 26px; border: none; border-radius: var(--radius-lg); background: var(--window); color: var(--text); box-shadow: 0 24px 60px rgba(20, 18, 26, 0.3); }
+.ask-dialog::backdrop { background: rgba(20, 18, 26, 0.55); }
+.ask-dialog[open] { animation: pop 0.18s ease-out; }
+.ask-dialog h2 { font-size: 24px; overflow-wrap: anywhere; }
+.ask-dialog p { margin-top: 10px; overflow-wrap: anywhere; white-space: pre-line; }
+.ask-dialog input { margin-top: 16px; }
+.ask-dialog .card-actions { justify-content: flex-end; margin-top: 22px; }
+.ask-dialog .form-status + .card-actions { margin-top: 8px; }

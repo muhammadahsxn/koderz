@@ -1,0 +1,8 @@
+/* profile.html */
+
+.profile-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.profile-card { display: grid; place-content: center; justify-items: center; gap: 14px; min-height: 320px; text-align: center; }
+.profile-card .avatar { width: 132px; height: 132px; background: var(--white); font-size: 48px; }
+.profile-card .form-status { margin: 0; }
+.profile-card .form-status:empty { display: none; }
+.profile-card .tag { background: var(--white); text-transform: capitalize; }

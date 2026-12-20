@@ -1,0 +1,109 @@
+/* Pastel cards, pills, tags, badges and progress bars. */
+
+.pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 20px 4px 4px;
+    border: none;
+    border-radius: 999px;
+    background: var(--sand);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.pill:hover { background: var(--sand-deep); }
+.pill.active { background: var(--ink); color: #fff; }
+
+.round-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--ink);
+    flex-shrink: 0;
+}
+
+/* grid-auto-rows: 1fr keeps every row as tall as the tallest one */
+.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
+
+.card-grid.courses { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.card-grid.courses .card { min-height: 290px; }
+/* Cards with a description: titles start at the same height, buttons sit at the bottom */
+.card-grid .card:has(> p) h2 { margin-top: 32px; }
+.card-grid .card:has(> p) .card-actions { margin-top: auto; padding-top: 6px; }
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 196px;
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--tone);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background 0.15s;
+}
+
+a.card:hover { background: var(--tone-deep); }
+
+.card-top { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; }
+.card h2, .card h3 { font-size: clamp(20px, 2vw, 25px); margin-top: auto; overflow-wrap: anywhere; }
+.card p { font-size: 15px; }
+
+.card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Card whose darker part shows how much is done */
+.card-progress { background: linear-gradient(90deg, var(--tone-deep) var(--pct), var(--tone) var(--pct)); }
+a.card-progress:hover { background: var(--tone-deep); }
+
+.tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--sand);
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.tag-success { background: var(--success-soft); color: var(--success); }
+.tag-admin { background: var(--lavender); color: var(--ink); }
+
+.card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.progress-track { height: 10px; background: var(--sand); border-radius: 20px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--tone-deep, var(--lavender-deep)); border-radius: 20px; transition: width 0.3s; }
+
+.small-cards .card, .card-grid.courses.small-cards .card, .card-grid.courses.quiz-cards .card { min-height: 170px; }

@@ -1,0 +1,23 @@
+/* Number tiles, result rows and score colours. */
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
+.stats.stats-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat { padding: 18px; border-radius: var(--radius); background: var(--sand); }
+.stat strong { display: block; font-size: 32px; font-weight: 500; line-height: 1.15; color: var(--ink); }
+.stat span { font-size: 14px; color: var(--muted); }
+
+.quiz-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+}
+.quiz-result + .quiz-result { border-top: 1px solid var(--sand); }
+.quiz-result strong { color: var(--ink); font-weight: 600; }
+.quiz-result small { display: block; color: var(--muted); font-size: 14px; }
+
+.score-pill { font-weight: 600; padding: 5px 14px; border-radius: 999px; font-size: 14px; white-space: nowrap; }
+.score-high { background: var(--success-soft); color: var(--success); }
+.score-mid { background: var(--warning-soft); color: var(--warning); }
+.score-low { background: var(--danger-soft); color: var(--danger); }

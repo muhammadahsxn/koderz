@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Koderz: learn HTML, CSS and JavaScript with short lessons, a live code playground and quizzes.">
+    <title>Koderz</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="shell landing">
+        <header class="landing-header">
+            <a href="index.html" class="logo">Koderz</a>
+            <nav class="landing-nav" aria-label="Main">
+                <a href="playground.html" class="text-link nav-playground">Playground</a>
+                <span id="landingAuth">
+                    <a href="login.html" class="text-link">Log in</a>
+                    <a href="signup.html" class="btn btn-primary btn-sm">Sign up</a>
+                </span>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div>
+                    <h1>Learn to build for the web</h1>
+                    <p class="lead">Short lessons in HTML, CSS and JavaScript. Read one, change the code, and see it run
+                        in your browser.</p>
+                    <div class="hero-actions">
+                        <a href="signup.html" class="btn btn-primary" id="heroStart">Start learning free</a>
+                        <a href="play.html" class="btn btn-outline">Play the coding game</a>
+                    </div>
+                </div>
+
+                <div class="demo">
+                    <pre class="demo-code"><span class="tok-tag">&lt;button</span> <span class="tok-attr">id</span>=<span class="tok-str">"hello"</span><span class="tok-tag">&gt;</span>Click me<span class="tok-tag">&lt;/button&gt;</span>
+
+<span class="tok-tag">&lt;script&gt;</span>
+  <span class="tok-key">const</span> btn = document.getElementById(<span class="tok-str">"hello"</span>);
+  btn.onclick = () =&gt; {
+    btn.textContent = <span class="tok-str">"You ran it!"</span>;
+  };
+<span class="tok-tag">&lt;/script&gt;</span></pre>
+                    <div class="demo-result"><button type="button" id="demoButton">Click me</button></div>
+                </div>
+            </section>
+
+            <section class="card-grid landing-cards" aria-label="Courses">
+                <a class="card tone-html" href="signup.html" data-member-href="courses.html">
+                    <div class="card-top">Course</div>
+                    <h2>HTML</h2>
+                    <p>Structure pages with headings, links, images and forms.</p>
+                </a>
+                <a class="card tone-css" href="signup.html" data-member-href="courses.html">
+                    <div class="card-top">Course</div>
+                    <h2>CSS</h2>
+                    <p>Style them with color, spacing, Flexbox and Grid.</p>
+                </a>
+                <a class="card tone-javascript" href="signup.html" data-member-href="courses.html">
+                    <div class="card-top">Course</div>
+                    <h2>JavaScript</h2>
+                    <p>Make them respond with functions, events and the DOM.</p>
+                </a>
+                <a class="card tone-other" href="play.html">
+                    <div class="card-top">Game</div>
+                    <h2>Beeline</h2>
+                    <p>Write JavaScript to steer a bee through 12 gardens. No account needed.</p>
+                </a>
+            </section>
+        </main>
+
+        <footer class="site-footer">Koderz.</footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/pages/home.js"></script>
+</body>
+
+</html>

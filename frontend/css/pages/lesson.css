@@ -1,0 +1,42 @@
+/* lesson.html */
+
+.lesson-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 24px; align-items: start; }
+
+.lesson-sidebar {
+    position: sticky;
+    top: 24px;
+    padding: 16px;
+    background: var(--sand);
+    border-radius: var(--radius);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #c9b8b0 transparent;
+}
+.lesson-sidebar h2 { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.lesson-sidebar ol { list-style: none; display: grid; gap: 4px; }
+.lesson-sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px 6px 6px;
+    border-radius: 22px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 14px;
+}
+.lesson-sidebar a:hover { background: var(--sand-deep); }
+.lesson-sidebar a.current { background: var(--ink); color: #fff; }
+.lesson-sidebar .lesson-number { width: 32px; height: 32px; background: var(--white); }
+.lesson-sidebar .lesson-number.done { background: var(--tone); }
+
+.lesson-article h1 { margin: 12px 0 24px; }
+.lesson-content { font-size: 17px; line-height: 1.7; max-width: 68ch; }
+.lesson-content p { margin-bottom: 16px; }
+.lesson-content h3 { margin: 28px 0 10px; font-size: 23px; }
+.lesson-content ul { margin: 0 0 18px 22px; }
+.lesson-content li { margin-bottom: 6px; }
+.lesson-content code { background: var(--sand); color: var(--ink); padding: 2px 7px; border-radius: 6px; font-size: 0.88em; overflow-wrap: anywhere; }
+
+.lesson-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+.lesson-nav { display: flex; gap: 8px; flex-wrap: wrap; }

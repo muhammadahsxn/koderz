@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beeline | Koderz</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="shell">
+        <nav id="sidebar" class="sidebar" aria-label="Main" data-skeleton="sidebar"></nav>
+
+        <main class="main">
+            <div class="page-head game-head">
+                <div>
+                    <h1>Beeline</h1>
+                    <p>Write JavaScript to guide the bee. Every flower needs pollen.</p>
+                </div>
+                <span class="badge" id="starTotal" data-skeleton="word"></span>
+            </div>
+
+            <div class="level-picker" id="levelPicker" data-skeleton="levels" role="group" aria-label="Levels"></div>
+
+            <div class="game-layout">
+                <section aria-label="Garden">
+                    <div class="garden">
+                        <canvas id="gardenCanvas" role="img"></canvas>
+                        <div class="win-panel" id="winPanel" role="status" hidden></div>
+                    </div>
+                    <div class="game-foot">
+                        <p class="game-status" id="gameStatus" role="status"></p>
+                        <span class="tag" id="gardenLabel"></span>
+                    </div>
+                </section>
+
+                <section class="game-side" aria-label="Your program">
+                    <div class="card-top"><span class="tag" id="levelTeaches" data-skeleton="word"></span><span class="muted" id="levelPar"></span></div>
+                    <h2 id="levelTitle" data-skeleton="title"></h2>
+                    <p id="levelGoal" data-skeleton="text"></p>
+
+                    <div class="editor-panel tone-javascript">
+                        <div class="editor-label"><label for="gameCode">Your program</label><span id="blockCount"></span></div>
+                        <textarea id="gameCode" class="code-editor" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+                    </div>
+
+                    <div class="card-actions">
+                        <button type="button" class="btn btn-primary" id="runGame">Run</button>
+                        <button type="button" class="btn btn-outline" id="resetGame">Start over</button>
+                        <button type="button" class="btn btn-outline" id="soundButton" aria-pressed="true">Sound on</button>
+                    </div>
+
+                    <details class="disclosure" open>
+                        <summary>Commands (click to insert)</summary>
+                        <div class="command-list" id="commandList">
+                        <button type="button" data-insert="forward();"><code>forward()</code><span>one tile, or forward(3)</span></button>
+                        <button type="button" data-insert="left();"><code>left()</code><span>turn left</span></button>
+                        <button type="button" data-insert="right();"><code>right()</code><span>turn right</span></button>
+                        <button type="button" data-insert="pollinate();"><code>pollinate()</code><span>pollinate the flower below</span></button>
+                        <button type="button" data-insert="blocked()"><code>blocked()</code><span>true when the way is blocked</span></button>
+                        <button type="button" data-insert="onFlower()"><code>onFlower()</code><span>true above a flower in need</span></button>
+                        <button type="button" data-insert="petals()"><code>petals()</code><span>pollinations it still needs</span></button>
+                        <button type="button" data-insert="flowersLeft()"><code>flowersLeft()</code><span>flowers still in need</span></button>
+                        </div>
+                    </details>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/skeleton.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/pages/play/index.js"></script>
+</body>
+
+</html>

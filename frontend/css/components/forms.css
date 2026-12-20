@@ -1,0 +1,84 @@
+/* Buttons, form fields, status messages and alerts. */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 10px 22px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    white-space: nowrap;
+}
+
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: #37323f; }
+
+.btn-outline { background: var(--white); border-color: var(--sand-deep); color: var(--ink); }
+.btn-outline:hover:not(:disabled) { border-color: var(--ink); }
+
+.btn-mint { background: var(--mint); color: var(--ink); }
+.btn-mint:hover:not(:disabled) { background: var(--mint-deep); }
+
+.btn-ghost-dark { background: transparent; border-color: var(--code-border); color: var(--code-text); }
+.btn-ghost-dark:hover:not(:disabled) { border-color: var(--code-muted); }
+
+.btn-danger { background: var(--danger-soft); color: var(--danger); }
+.btn-danger:hover:not(:disabled) { background: #f9cdd1; }
+
+.btn-success { background: var(--success-soft); color: var(--success); }
+
+.btn-sm { min-height: 38px; padding: 6px 16px; font-size: 14px; }
+.btn-block { width: 100%; }
+
+.form-grid { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.form-grid .btn { margin-top: 8px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+label, .field-label { color: var(--ink); font-weight: 600; font-size: 14px; }
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--sand-deep);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--white);
+}
+
+::placeholder { color: #776e76; opacity: 1; }
+
+textarea { resize: vertical; min-height: 110px; }
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--series-lessons);
+    box-shadow: 0 0 0 3px rgba(131, 113, 240, 0.22);
+}
+
+input:disabled { background: var(--sand); cursor: not-allowed; color: var(--muted); }
+
+.field-hint { font-size: 13px; color: var(--muted); }
+.field-hint.is-ok { color: var(--success); }
+
+.form-status { min-height: 22px; font-size: 14px; font-weight: 600; margin-top: 12px; }
+.form-status.is-error { color: var(--danger); }
+.form-status.is-success { color: var(--success); }
+
+.alert { padding: 16px 18px; border-radius: var(--radius-sm); font-weight: 600; }
+.alert-error { background: var(--danger-soft); color: var(--danger); }
