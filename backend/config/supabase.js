@@ -21,8 +21,7 @@ const secretKey =
 
 if (!supabaseUrl || !publishableKey || !secretKey) {
     throw new Error(
-        "Missing Supabase environment variables. Copy .env.example to .env " +
-        "and fill in SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and SUPABASE_SECRET_KEY."
+        "Missing required settings in backend/.env: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY"
     );
 }
 
